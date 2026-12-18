@@ -16,7 +16,7 @@ async function load(){await DB.open();
  S.game=g.find(x=>x.status==='active')||null;S.hist=g.filter(x=>x.status==='finished').sort((a,b)=>b.ended-a.ended)}
 const hdr=(title,back=true)=>`<div class="top">${back?'<a class="bk" href="#/">←</a>':''}<h1>${title}</h1></div>`;
 const badge=r=>`<span class="badge ${TC[r.team]}">${t(r.team)}</span> <span class="badge s-${r.src}">${t(r.src)}</span>`;
-function home(){return`<div class="hero"><img src="logo.svg" alt="WOLF"><h1>WOLF</h1><p>${t('sub')}</p></div>
+function home(){return`<div class="hero"><img src="logo.png" alt="WOLF"><h1>WOLF</h1><p>${t('sub')}</p></div>
 ${S.game?`<a class="btn" href="#/dash">${t('cont')} (${S.game.players.length})</a>`:''}
 <a class="btn ${S.game?'g':''}" href="#/new">${t('new')}</a><a class="btn g" href="#/roles">${t('roles')} (${S.roles.length})</a>
 <a class="btn g" href="#/presets">${t('presets')}</a><a class="btn g" href="#/history">${t('history')}</a><a class="btn g" href="#/settings">${t('settings')}</a>`}
@@ -56,7 +56,7 @@ function dash(){const g=S.game;if(!g)return home();const vic=E.victory(g.players
  <div class="bar"><div class="row"><button class="btn" style="margin:0" data-a="nx">${t('next')}</button><button class="btn g" style="margin:0;width:auto" data-a="fin">${t('end')}</button></div></div>`}
 function history(){return hdr(t('history'))+(S.hist.map(g=>`<div class="card"><b>${new Date(g.ended).toLocaleString(S.lang)}</b><br>${g.players.length} ${t('players')} · ${t('winner')}: ${g.winner==='manual'?t('manual'):t({village:'vwin',wolves:'wwin',solo:'swin',none:'manual'}[g.winner])} · ${Math.max(1,Math.round((g.ended-g.created)/60000))} min · ${g.turn}<br><small>${g.players.map(p=>esc(p.name)+' ('+esc(rn(p.role))+(p.alive?'':' †')+')').join(', ')}</small></div>`).join('')||`<p class="mu">${t('empty')}</p>`)}
 function settings(){return hdr(t('settings'))+`<div class="card"><label>${t('lang')}</label><select data-a="lang">${Object.entries(LANGS).map(([k,v])=>`<option value="${k}" ${k===S.lang?'selected':''}>${v}</option>`).join('')}</select></div>
- <button class="btn g" data-a="exp">${t('exp')}</button><label class="btn g" style="cursor:pointer">${t('imp')}<input type="file" accept=".json,application/json" data-a="imp" hidden></label><button class="btn g" data-a="rst" style="color:#ff8a8d">${t('reset')}</button><p class="mu" style="text-align:center">WOLF v1.0.0</p>`}
+ <button class="btn g" data-a="exp">${t('exp')}</button><label class="btn g" style="cursor:pointer">${t('imp')}<input type="file" accept=".json,application/json" data-a="imp" hidden></label><button class="btn g" data-a="rst" style="color:#ff8a8d">${t('reset')}</button><p class="mu" style="text-align:center">WOLF v1.0.1</p>`}
 function view(){const h=location.hash.slice(2).split('/'),r=h[0]||'home';document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
  const m={home,new:newGame,roles:rolesView,role:()=>roleView(h[1]),presets:presetsView,dash,history,settings};$('#app').innerHTML=(m[r]||home)();if(r==='roles')fillRoles();window.scrollTo(0,0)}
 const re=()=>{const y=scrollY;view();scrollTo(0,y)};

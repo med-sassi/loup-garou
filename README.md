@@ -2,7 +2,7 @@
 Installable PWA for a human moderator. Vanilla HTML/CSS/JS, IndexedDB, service worker. No backend, no accounts.
 
 ## Structure
-- `index.html`, `manifest.webmanifest`, `sw.js`, `logo.svg`, `icons/`
+- `index.html`, `manifest.webmanifest`, `sw.js`, `logo.png`, `icons/`
 - `js/roles.js` role database · `js/engine.js` pure game logic · `js/db.js` IndexedDB · `js/i18n.js` EN/FR/AR · `js/app.js` UI
 - `tests/engine.test.js` (logic) · `tests/smoke.mjs` (UI, needs `npm i jsdom fake-indexeddb`)
 
