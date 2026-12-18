@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 -0.62"/>
+    </filter>
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="3"/>
+    </filter>
+    <clipPath id="frame"><rect width="512" height="512"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <!-- background -->
+    <rect width="512" height="512" fill="#d9231b"/>
+
+    <g filter="url(#rough)">
+      <!-- suit body and raised sleeves -->
+      <path d="M-10 522 V345 Q30 295 105 272 L150 228 L200 250 L176 335 L256 368 L336 335 L312 250 L362 228 L407 272 Q482 295 522 345 V522 Z" fill="#0d0d0d"/>
+      <!-- cuffs -->
+      <rect x="132" y="232" width="48" height="14" rx="3" fill="#f3efe6" transform="rotate(-28 156 239)"/>
+      <rect x="332" y="232" width="48" height="14" rx="3" fill="#f3efe6" transform="rotate(28 356 239)"/>
+
+      <!-- shirt and tie -->
+      <polygon points="214,420 298,420 318,522 194,522" fill="#f3efe6"/>
+      <polygon points="248,432 264,432 272,470 256,522 240,470" fill="#3a3a3a"/>
+      <path d="M190 400 L214 420 L194 522 M322 400 L298 420 L318 522" stroke="#3a3a3a" stroke-width="3" fill="none"/>
+
+      <!-- wolf head -->
+      <path d="M186 308 L192 238 L238 272 Q256 266 274 272 L320 238 L326 308 Q348 346 322 388 Q292 424 256 426 Q220 424 190 388 Q164 346 186 308 Z" fill="#111"/>
+      <g stroke="#7a7a7a" stroke-width="2" fill="none" stroke-linecap="round">
+        <path d="M206 300 q10 14 6 30 M222 288 q8 16 3 34 M306 288 q-8 16 -3 34 M322 300 q-10 14 -6 30"/>
+        <path d="M196 345 q14 6 26 -4 M316 345 q-14 6 -26 -4 M230 262 l4 -10 M256 258 l0 -12 M282 262 l-4 -10"/>
+        <path d="M232 380 l-40 8 M232 386 l-42 18 M280 380 l40 8 M280 386 l42 18"/>
+      </g>
+      <!-- eyes -->
+      <ellipse cx="228" cy="334" rx="14" ry="10" fill="#e8f21c"/>
+      <ellipse cx="284" cy="334" rx="14" ry="10" fill="#e8f21c"/>
+      <ellipse cx="228" cy="334" rx="3" ry="8" fill="#111"/>
+      <ellipse cx="284" cy="334" rx="3" ry="8" fill="#111"/>
+      <!-- nose and mouth -->
+      <ellipse cx="256" cy="376" rx="14" ry="9" fill="#3d3d3d"/>
+      <path d="M220 398 Q256 414 292 398 L284 422 Q256 436 228 422 Z" fill="#d9231b"/>
+      <g fill="#f3efe6">
+        <polygon points="226,400 234,402 230,414"/><polygon points="240,404 248,406 244,418"/>
+        <polygon points="264,406 272,404 268,418"/><polygon points="278,402 286,400 282,414"/>
+      </g>
+
+      <!-- sheep mask (being lifted) -->
+      <ellipse cx="146" cy="92" rx="76" ry="19" fill="#f3efe6" transform="rotate(-22 146 92)"/>
+      <ellipse cx="366" cy="92" rx="76" ry="19" fill="#f3efe6" transform="rotate(22 366 92)"/>
+      <path d="M170 100 Q256 20 342 100 Q352 180 330 232 Q256 250 182 232 Q160 180 170 100 Z" fill="#f3efe6"/>
+      <ellipse cx="256" cy="238" rx="74" ry="11" fill="#8a8a8a"/>
+      <ellipse cx="224" cy="138" rx="8" ry="6" fill="#111"/>
+      <ellipse cx="288" cy="138" rx="8" ry="6" fill="#111"/>
+      <path d="M232 172 Q256 160 280 172 Q272 198 256 204 Q240 198 232 172 Z" fill="#111"/>
+      <path d="M256 204 V212 M236 218 Q256 228 276 218" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+      <!-- clawed hands gripping the mask -->
+      <g fill="#0d0d0d">
+        <ellipse cx="166" cy="196" rx="26" ry="46" transform="rotate(18 166 196)"/>
+        <ellipse cx="346" cy="196" rx="26" ry="46" transform="rotate(-18 346 196)"/>
+        <polygon points="152,160 138,128 162,150"/><polygon points="166,154 160,120 178,146"/><polygon points="180,152 182,120 194,148"/>
+        <polygon points="360,160 374,128 350,150"/><polygon points="346,154 352,120 334,146"/><polygon points="332,152 330,120 318,148"/>
+      </g>
+    </g>
+
+    <!-- print grain overlay -->
+    <rect width="512" height="512" filter="url(#grain)" opacity="0.35"/>
+  </g>
+</svg>
